@@ -5,10 +5,35 @@ import { useState } from "react";
 export default function Home() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) setSubmitted(true);
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Erreur lors de l inscription");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Une erreur est survenue");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -32,7 +57,7 @@ export default function Home() {
       }}>
         <h1 style={{ fontSize: "2.5rem", color: "#1e3a8a", marginBottom: "20px" }}>Event IA 🤖</h1>
         <p style={{ color: "#555", marginBottom: "30px" }}>
-          Rejoignez notre liste d’attente pour être le premier à assister à l'évènement !
+          Rejoignez notre liste d&apos;attente pour être le premier à assister à l&apos;évènement !
         </p>
 
         {!submitted ? (
@@ -43,6 +68,7 @@ export default function Home() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              disabled={loading}
               style={{
                 padding: "12px",
                 borderRadius: "12px",
@@ -53,23 +79,29 @@ export default function Home() {
             />
             <button
               type="submit"
+              disabled={loading}
               style={{
                 padding: "12px",
                 borderRadius: "12px",
                 border: "none",
-                backgroundColor: "#1e3a8a",
+                backgroundColor: loading ? "#ccc" : "#1e3a8a",
                 color: "white",
                 fontWeight: "bold",
                 fontSize: "1rem",
-                cursor: "pointer"
+                cursor: loading ? "not-allowed" : "pointer"
               }}
             >
-              Rejoindre
+              {loading ? "Inscription en cours..." : "Rejoindre"}
             </button>
+            {error && (
+              <div style={{ color: "red", fontSize: "0.9rem", marginTop: "10px" }}>
+                ❌ {error}
+              </div>
+            )}
           </form>
         ) : (
           <div style={{ color: "green", fontWeight: "bold", marginTop: "20px" }}>
-            ✅ Merci ! Vous êtes inscrit(e) à la liste d’attente.
+            ✅ Merci ! Vous êtes inscrit(e) à la liste d&apos;attente.
           </div>
         )}
 
