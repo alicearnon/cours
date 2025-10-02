@@ -1,58 +1,51 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer base {
-  body {
-    @apply antialiased;
-    font-feature-settings: "kern" 1, "liga" 1;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-bold;
-  }
-}
-
+/* Custom prose styling for article content */
 .prose {
-  @apply text-slate-700 leading-relaxed;
+  color: rgb(51 65 85);
+  line-height: 1.75;
 }
 
 .prose h2 {
-  @apply text-3xl font-bold text-slate-900 mt-12 mb-6;
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: rgb(15 23 42);
+  margin-top: 3rem;
+  margin-bottom: 1.5rem;
 }
 
 .prose h3 {
-  @apply text-2xl font-bold text-slate-900 mt-8 mb-4;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgb(15 23 42);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
 .prose p {
-  @apply mb-6;
+  margin-bottom: 1.5rem;
 }
 
 .prose ul {
-  @apply list-disc pl-6 mb-6 space-y-2;
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose ul li {
+  margin-top: 0.5rem;
 }
 
 .prose strong {
-  @apply font-bold text-slate-900;
+  font-weight: 700;
+  color: rgb(15 23 42);
 }
 
 .prose a {
-  @apply text-emerald-600 hover:text-emerald-700 underline;
+  color: rgb(5 150 105);
+  text-decoration: underline;
 }
 
-::-webkit-scrollbar {
-  width: 12px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-slate-100;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400;
+.prose a:hover {
+  color: rgb(4 120 87);
 }
